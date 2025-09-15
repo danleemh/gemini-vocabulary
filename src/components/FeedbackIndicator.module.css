@@ -1,0 +1,48 @@
+.feedbackOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column; /* Stack icon and hint vertically */
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.7);
+  z-index: 1000;
+  animation: fade-in 0.3s;
+}
+
+.feedbackIndicator {
+  font-size: 8rem;
+  animation: pop-in 0.5s forwards;
+}
+
+.hintText {
+  font-size: 1.5rem;
+  color: var(--text-color);
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  max-width: 80%;
+  text-align: center;
+  animation: slide-up 0.5s 0.2s forwards;
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
